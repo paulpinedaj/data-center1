@@ -1,0 +1,1986 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="La nueva economía digital: centros de datos, inteligencia artificial, conectividad y oportunidades para Chile y la Región de Los Ríos.">
+<title>La nueva economía digital | Chile y el mundo</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+:root {
+    --bg: #080d13;
+    --bg2: #0d151e;
+    --surface: #121d28;
+    --surface2: #182633;
+    --text: #edf4f7;
+    --muted: #8da0ad;
+    --line: rgba(255,255,255,.10);
+    --accent: #58e0bd;
+    --blue: #65a9ff;
+    --orange: #ffb36c;
+    --purple: #b59aff;
+    --max: 1440px;
+}
+
+body.light {
+    --bg: #f2f5f5;
+    --bg2: #e9eeee;
+    --surface: #ffffff;
+    --surface2: #edf3f2;
+    --text: #13232d;
+    --muted: #60717a;
+    --line: rgba(15,35,45,.12);
+    --accent: #008f78;
+    --blue: #2877ca;
+    --orange: #c77832;
+    --purple: #7956bd;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.65;
+    transition: background .3s, color .3s;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+.container {
+    width: min(100% - 64px, var(--max));
+    margin: auto;
+}
+
+.mono {
+    font-family: 'DM Mono', monospace;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-size: 11px;
+}
+
+.accent { color: var(--accent); }
+.blue { color: var(--blue); }
+.orange { color: var(--orange); }
+.muted { color: var(--muted); }
+
+/* NAVIGATION */
+
+.nav {
+    height: 76px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--line);
+}
+
+.nav-inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.brand {
+    font-family: Manrope, sans-serif;
+    font-weight: 800;
+    letter-spacing: -.06em;
+    font-size: 21px;
+    white-space: nowrap;
+}
+
+.brand span { color: var(--accent); }
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.nav-links a {
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+    transition: .2s;
+}
+
+.nav-links a:hover { color: var(--accent); }
+
+.theme-btn {
+    border: 1px solid var(--line);
+    color: var(--text);
+    background: var(--surface);
+    padding: 9px 13px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 730px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 80% 45%, rgba(29,126,132,.19), transparent 42%),
+        radial-gradient(ellipse at 20% 90%, rgba(57,113,192,.13), transparent 40%);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 70px;
+    align-items: center;
+    padding: 110px 0;
+}
+
+.hero h1 {
+    font-family: Manrope, sans-serif;
+    font-size: clamp(48px, 7vw, 94px);
+    line-height: .99;
+    letter-spacing: -.075em;
+    max-width: 850px;
+    margin: 30px 0;
+}
+
+.hero h1 span {
+    color: var(--accent);
+}
+
+.hero-description {
+    color: var(--muted);
+    max-width: 600px;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--accent);
+}
+
+.live-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--accent);
+}
+
+.hero-actions {
+    display: flex;
+    gap: 14px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 13px 22px;
+    border-radius: 5px;
+    background: var(--accent);
+    color: #071610;
+    font-size: 13px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-outline {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--text);
+}
+
+.hero-visual {
+    position: relative;
+    min-height: 390px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.orbit {
+    width: 330px;
+    height: 330px;
+    border: 1px solid rgba(88,224,189,.25);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.orbit::before,
+.orbit::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(88,224,189,.13);
+    border-radius: 50%;
+}
+
+.orbit::before {
+    inset: 30px;
+}
+
+.orbit::after {
+    inset: -35px;
+}
+
+.earth {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 35% 30%, #8de8d3, #267b8c 36%, #122c48 70%);
+    box-shadow: 0 0 80px rgba(88,224,189,.24);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 66px;
+    position: relative;
+}
+
+.node {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 18px var(--accent);
+}
+
+.node.n1 { top: 25px; left: 70px; }
+.node.n2 { right: 8px; top: 170px; }
+.node.n3 { bottom: 25px; left: 65px; }
+
+.visual-label {
+    position: absolute;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 12px 16px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.visual-label strong {
+    display: block;
+    color: var(--accent);
+    font-family: 'DM Mono';
+    font-size: 16px;
+}
+
+.label-top { top: 5px; right: 0; }
+.label-bottom { bottom: 5px; left: 0; }
+
+/* INTRO STRIP */
+
+.stats-strip {
+    background: var(--surface);
+    border-block: 1px solid var(--line);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.stat {
+    padding: 30px 25px;
+    border-right: 1px solid var(--line);
+}
+
+.stat:last-child { border: 0; }
+
+.stat strong {
+    display: block;
+    font-family: Manrope;
+    font-size: clamp(26px, 3vw, 40px);
+    letter-spacing: -.05em;
+    line-height: 1.3;
+}
+
+.stat small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+/* SECTIONS */
+
+section {
+    padding: 110px 0;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+    margin-bottom: 55px;
+}
+
+.section-heading h2 {
+    font-family: Manrope;
+    font-size: clamp(34px, 5vw, 62px);
+    letter-spacing: -.065em;
+    line-height: 1.08;
+    max-width: 750px;
+    margin-top: 15px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    max-width: 370px;
+    font-size: 14px;
+}
+
+.section-number {
+    color: var(--accent);
+    font-family: 'DM Mono';
+}
+
+/* EXPLANATION */
+
+.explain-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 90px;
+}
+
+.explain-text h3 {
+    font-family: Manrope;
+    font-size: 31px;
+    line-height: 1.25;
+    letter-spacing: -.04em;
+    margin-bottom: 20px;
+}
+
+.explain-text p {
+    color: var(--muted);
+    margin-bottom: 17px;
+    font-size: 15px;
+}
+
+.economy-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.flow-item {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.flow-icon {
+    width: 50px;
+    height: 50px;
+    background: var(--surface);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    border-radius: 12px;
+}
+
+.flow-item h4 { font-size: 15px; }
+.flow-item p { font-size: 12px; color: var(--muted); }
+
+/* GLOBAL */
+
+.dark-section {
+    background: var(--bg2);
+}
+
+.global-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.global-grid img {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    filter: saturate(.7);
+}
+
+.global-copy h3 {
+    font-size: 35px;
+    font-family: Manrope;
+    line-height: 1.2;
+    letter-spacing: -.05em;
+    margin: 15px 0 25px;
+}
+
+.global-copy p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 17px;
+}
+
+.chart-container {
+    background: var(--surface);
+    padding: 25px;
+    margin-top: 35px;
+    min-width: 0;
+}
+
+.chart-container h4 {
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.chart-container canvas {
+    max-height: 280px;
+}
+
+/* PROJECTION */
+
+.projection-layout {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.projection-number {
+    font-family: Manrope;
+    font-size: clamp(65px, 9vw, 110px);
+    line-height: 1;
+    letter-spacing: -.09em;
+    color: var(--accent);
+}
+
+.projection-copy p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 22px;
+}
+
+.projection-chart {
+    background: var(--surface);
+    padding: 35px;
+}
+
+.projection-chart h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.chart-note {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 15px;
+}
+
+/* LATAM */
+
+.latam-intro {
+    max-width: 780px;
+    font-size: 16px;
+    color: var(--muted);
+    margin-bottom: 45px;
+}
+
+.country-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 27px;
+}
+
+.country-row {
+    display: grid;
+    grid-template-columns: 130px 1fr 75px;
+    gap: 20px;
+    align-items: center;
+    font-size: 13px;
+}
+
+.bar-track {
+    background: var(--surface2);
+    height: 13px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: var(--accent);
+}
+
+.country-row:nth-child(2) .bar-fill { background: var(--blue); }
+.country-row:nth-child(3) .bar-fill { background: var(--orange); }
+.country-row:nth-child(4) .bar-fill { background: var(--purple); }
+
+.country-value {
+    text-align: right;
+    font-family: 'DM Mono';
+}
+
+.insight-band {
+    margin-top: 65px;
+    padding: 35px;
+    background: var(--surface);
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    gap: 25px;
+    align-items: center;
+}
+
+.insight-band .icon {
+    font-size: 37px;
+    color: var(--accent);
+}
+
+.insight-band p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* CHILE */
+
+.chile-section {
+    background:
+        linear-gradient(110deg, rgba(10,31,44,.96), rgba(8,13,19,.98)),
+        url('https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=1800');
+    background-size: cover;
+    background-position: center;
+}
+
+.chile-section .section-heading h2 {
+    color: #f1f6f7;
+}
+
+.chile-section .section-heading p {
+    color: #a5b9c2;
+}
+
+.chile-data {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 45px;
+    margin-top: 65px;
+}
+
+.chile-item {
+    border-top: 1px solid rgba(255,255,255,.25);
+    padding-top: 25px;
+}
+
+.chile-item strong {
+    display: block;
+    font-family: Manrope;
+    font-size: 48px;
+    color: var(--accent);
+    letter-spacing: -.06em;
+}
+
+.chile-item h4 {
+    color: white;
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+.chile-item p {
+    color: #a5b9c2;
+    font-size: 12px;
+}
+
+/* LOS RIOS */
+
+.region-section {
+    overflow: hidden;
+    position: relative;
+}
+
+.region-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    margin-bottom: 65px;
+}
+
+.region-intro p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.region-highlight {
+    font-family: Manrope;
+    font-size: clamp(38px, 5vw, 62px);
+    letter-spacing: -.065em;
+    line-height: 1.1;
+}
+
+.region-map {
+    position: relative;
+    min-height: 420px;
+    background:
+        linear-gradient(90deg, rgba(8,13,19,.92), rgba(8,13,19,.35)),
+        url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1600');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 60px;
+}
+
+.map-content {
+    max-width: 520px;
+    position: relative;
+    z-index: 1;
+}
+
+.map-content h3 {
+    font-family: Manrope;
+    font-size: 42px;
+    line-height: 1.1;
+    margin: 15px 0;
+    color: white;
+}
+
+.map-content p {
+    color: #c4d1d5;
+    font-size: 14px;
+}
+
+.region-indicators {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 45px;
+}
+
+.region-indicators strong {
+    display: block;
+    font-size: 32px;
+    font-family: Manrope;
+    color: var(--accent);
+}
+
+.region-indicators span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.opportunity-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+    margin-top: 70px;
+}
+
+.opportunity {
+    padding-top: 25px;
+    border-top: 1px solid var(--line);
+}
+
+.opportunity .op-icon {
+    font-size: 27px;
+    margin-bottom: 18px;
+    color: var(--accent);
+}
+
+.opportunity h4 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.opportunity p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* ECONOMIC IMPACT */
+
+.impact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 70px;
+    row-gap: 40px;
+}
+
+.impact {
+    display: grid;
+    grid-template-columns: 50px 1fr;
+    gap: 20px;
+}
+
+.impact-icon {
+    font-size: 25px;
+    color: var(--accent);
+}
+
+.impact h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.impact p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* RISKS */
+
+.risk-section {
+    background: var(--surface);
+}
+
+.risk-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.risk {
+    padding-top: 20px;
+    border-top: 2px solid var(--orange);
+}
+
+.risk h4 {
+    font-size: 15px;
+    margin: 12px 0;
+}
+
+.risk p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* TIMELINE */
+
+.timeline {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.timeline-item {
+    border-top: 2px solid var(--accent);
+    padding-top: 20px;
+    position: relative;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    top: -6px;
+}
+
+.timeline-item strong {
+    color: var(--accent);
+    font-family: 'DM Mono';
+    font-size: 13px;
+}
+
+.timeline-item h4 {
+    margin: 12px 0;
+    font-size: 16px;
+}
+
+.timeline-item p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* CONCLUSION */
+
+.conclusion {
+    padding: 120px 0;
+    background: linear-gradient(120deg, #0d2830, #102039);
+}
+
+.conclusion h2 {
+    font-family: Manrope;
+    font-size: clamp(42px, 6vw, 78px);
+    line-height: 1.04;
+    letter-spacing: -.07em;
+    max-width: 950px;
+    margin: 25px 0;
+    color: white;
+}
+
+.conclusion p {
+    color: #b6c7d0;
+    max-width: 680px;
+    font-size: 15px;
+}
+
+/* SOURCES */
+
+.sources {
+    background: var(--bg2);
+    padding: 75px 0;
+}
+
+.sources h2 {
+    font-family: Manrope;
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+.source-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 50px;
+}
+
+.source-list a {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    border-bottom: 1px solid var(--line);
+    padding: 17px 0;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.source-list a:hover { color: var(--accent); }
+
+footer {
+    padding: 30px 0;
+    border-top: 1px solid var(--line);
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1000px) {
+    .nav-links { display: none; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .global-grid { grid-template-columns: 1fr; }
+    .explain-grid { gap: 40px; }
+    .risk-grid { grid-template-columns: repeat(2,1fr); }
+    .projection-layout { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 650px) {
+    .container { width: min(100% - 36px, var(--max)); }
+    section { padding: 75px 0; }
+    .hero { min-height: auto; }
+    .hero-grid { padding: 90px 0; }
+    .hero h1 { font-size: 52px; }
+    .hero-description { font-size: 14px; }
+
+    .stats-grid { grid-template-columns: repeat(2,1fr); }
+    .stat { padding: 22px 12px; }
+    .stat:nth-child(2) { border-right: 0; }
+    .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+
+    .section-heading {
+        display: block;
+        margin-bottom: 35px;
+    }
+
+    .section-heading p { margin-top: 20px; }
+
+    .explain-grid,
+    .region-intro,
+    .impact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .global-grid img { height: 260px; }
+
+    .country-row {
+        grid-template-columns: 85px 1fr 55px;
+        gap: 10px;
+        font-size: 11px;
+    }
+
+    .insight-band {
+        grid-template-columns: 1fr;
+        padding: 25px;
+    }
+
+    .chile-data,
+    .opportunity-grid,
+    .region-indicators {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .region-map {
+        padding: 35px 25px;
+        min-height: 380px;
+    }
+
+    .map-content h3 { font-size: 35px; }
+
+    .risk-grid { grid-template-columns: 1fr; }
+
+    .timeline { grid-template-columns: 1fr; }
+
+    .projection-chart { padding: 18px; }
+
+    .source-list { grid-template-columns: 1fr; }
+
+    .footer-inner {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+    <div class="container nav-inner">
+        <a href="#" class="brand">ECONOMÍA<span>.</span>DIGITAL</a>
+
+        <div class="nav-links">
+            <a href="#transformacion">Transformación</a>
+            <a href="#mundo">El mundo</a>
+            <a href="#latam">Latinoamérica</a>
+            <a href="#chile">Chile</a>
+            <a href="#los-rios">Los Ríos</a>
+            <a href="#futuro">Futuro</a>
+        </div>
+
+        <button class="theme-btn" id="themeToggle">☼ / ☾</button>
+    </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+    <div class="container hero-grid">
+
+        <div>
+            <div class="eyebrow mono">
+                <span class="live-dot"></span>
+                INFORME ESPECIAL · 2026
+            </div>
+
+            <h1>
+                El mundo está construyendo una nueva <span>economía.</span>
+            </h1>
+
+            <p class="hero-description">
+                La inteligencia artificial, los centros de datos y la
+                conectividad están transformando la manera en que
+                producimos, trabajamos y competimos. Una revolución
+                económica cuya infraestructura ya está cambiando
+                el mapa del mundo.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#transformacion" class="btn">
+                    Explorar el informe ↗
+                </a>
+                <a href="#los-rios" class="btn btn-outline">
+                    Mirada regional ↓
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="orbit">
+                <div class="earth">◉</div>
+                <span class="node n1"></span>
+                <span class="node n2"></span>
+                <span class="node n3"></span>
+            </div>
+            <div class="visual-label label-top">
+                INFRAESTRUCTURA
+                <strong>GLOBAL</strong>
+            </div>
+            <div class="visual-label label-bottom">
+                NUEVA ECONOMÍA
+                <strong>EN EXPANSIÓN</strong>
+            </div>
+        </div>
+
+    </div>
+</header>
+
+<!-- GLOBAL STATISTICS -->
+<div class="stats-strip">
+    <div class="container stats-grid">
+
+        <div class="stat">
+            <strong class="accent">415 TWh</strong>
+            <small>Electricidad utilizada por centros de datos en 2024</small>
+        </div>
+
+        <div class="stat">
+            <strong>945 TWh</strong>
+            <small>Demanda eléctrica mundial proyectada para 2030</small>
+        </div>
+
+        <div class="stat">
+            <strong class="blue">1,3 GW</strong>
+            <small>Capacidad instalada en Latinoamérica durante 2025</small>
+        </div>
+
+        <div class="stat">
+            <strong class="orange">255 MW</strong>
+            <small>Capacidad instalada reportada en Chile en 2026</small>
+        </div>
+
+    </div>
+</div>
+
+<!-- TRANSFORMATION -->
+<section id="transformacion">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <div class="section-number mono">01 / TRANSFORMACIÓN</div>
+                <h2>La economía ya no depende solamente de lo que producimos físicamente.</h2>
+            </div>
+            <p>
+                La información se convirtió en un recurso económico.
+                Su almacenamiento, procesamiento y circulación
+                constituyen una nueva infraestructura productiva.
+            </p>
+        </div>
+
+        <div class="explain-grid">
+
+            <div class="explain-text">
+                <h3>De la economía industrial a la economía computacional.</h3>
+
+                <p>
+                    Durante décadas, el crecimiento económico estuvo
+                    asociado a fábricas, maquinaria, transporte,
+                    materias primas y producción industrial.
+                </p>
+
+                <p>
+                    Hoy, una parte cada vez mayor de la actividad
+                    económica depende de datos, algoritmos,
+                    plataformas digitales, inteligencia artificial
+                    y capacidad de procesamiento.
+                </p>
+
+                <p>
+                    Detrás de cada transacción bancaria, plataforma
+                    de streaming, sistema de comercio electrónico
+                    o aplicación de inteligencia artificial existe
+                    una infraestructura física que hace posible
+                    su funcionamiento.
+                </p>
+            </div>
+
+            <div class="economy-flow">
+
+                <div class="flow-item">
+                    <div class="flow-icon">◉</div>
+                    <div>
+                        <h4>Datos</h4>
+                        <p>Información generada por personas, empresas, dispositivos y sistemas.</p>
+                    </div>
+                </div>
+
+                <div class="flow-item">
+                    <div class="flow-icon">▤</div>
+                    <div>
+                        <h4>Centros de datos</h4>
+                        <p>Infraestructura física que almacena y procesa información.</p>
+                    </div>
+                </div>
+
+                <div class="flow-item">
+                    <div class="flow-icon">⌘</div>
+                    <div>
+                        <h4>Computación e inteligencia artificial</h4>
+                        <p>Capacidad para analizar información, automatizar y desarrollar nuevos servicios.</p>
+                    </div>
+                </div>
+
+                <div class="flow-item">
+                    <div class="flow-icon">↗</div>
+                    <div>
+                        <h4>Actividad económica</h4>
+                        <p>Nuevos productos, empresas, empleos, servicios y modelos de negocio.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WORLD -->
+<section class="dark-section" id="mundo">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <div class="section-number mono">02 / ESCALA GLOBAL</div>
+                <h2>Una nueva infraestructura estratégica se está construyendo en todo el planeta.</h2>
+            </div>
+            <p>
+                Los centros de datos se han convertido en activos
+                estratégicos para empresas, gobiernos y economías.
+            </p>
+        </div>
+
+        <div class="global-grid">
+
+            <div>
+                <img
+                    src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1100"
+                    alt="Infraestructura de servidores en un centro de datos"
+                    loading="lazy"
+                >
+            </div>
+
+            <div class="global-copy">
+                <div class="mono accent">LA INFRAESTRUCTURA DEL SIGLO XXI</div>
+
+                <h3>El poder económico también se mide en capacidad de procesamiento.</h3>
+
+                <p>
+                    Estados Unidos concentra la mayor proporción
+                    de consumo eléctrico de centros de datos,
+                    seguido por China y Europa.
+                </p>
+
+                <p>
+                    La competencia ya no se limita a fabricar
+                    dispositivos o desarrollar aplicaciones.
+                    También consiste en controlar infraestructura,
+                    semiconductores, energía y capacidad computacional.
+                </p>
+
+                <div class="chart-container">
+                    <h4>Distribución del consumo eléctrico mundial de centros de datos · 2024</h4>
+                    <canvas id="worldChart"></canvas>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- PROJECTION -->
+<section>
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <div class="section-number mono">03 / PROYECCIONES</div>
+                <h2>La inteligencia artificial está acelerando la demanda de infraestructura.</h2>
+            </div>
+            <p>
+                La demanda de computación crece junto con la adopción
+                de servicios digitales y aplicaciones de IA.
+            </p>
+        </div>
+
+        <div class="projection-layout">
+
+            <div class="projection-copy">
+                <div class="mono accent">PROYECCIÓN INTERNACIONAL · IEA</div>
+
+                <div class="projection-number">+128%</div>
+
+                <h3>Crecimiento aproximado del consumo eléctrico entre 2024 y 2030.</h3>
+
+                <p>
+                    La Agencia Internacional de Energía proyecta
+                    que el consumo eléctrico de los centros de datos
+                    aumentará desde 415 TWh en 2024 hasta
+                    aproximadamente 945 TWh en 2030.
+                </p>
+
+                <p>
+                    Esta expansión presiona los sistemas eléctricos,
+                    las redes de transmisión y la disponibilidad
+                    de equipamiento especializado.
+                </p>
+            </div>
+
+            <div class="projection-chart">
+                <h3>Consumo eléctrico de centros de datos</h3>
+                <div class="mono muted">TWh · MUNDO</div>
+                <canvas id="projectionChart"></canvas>
+                <p class="chart-note">
+                    2024: referencia observada. 2030: escenario
+                    proyectado por la IEA. Los valores intermedios
+                    son ilustrativos, no pronósticos anuales oficiales.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- LATAM -->
+<section class="dark-section" id="latam">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <div class="section-number mono">04 / LATINOAMÉRICA</div>
+                <h2>Latinoamérica quiere convertirse en parte de la infraestructura digital mundial.</h2>
+            </div>
+        </div>
+
+        <p class="latam-intro">
+            La región dispone de recursos energéticos, minerales,
+            conectividad internacional y mercados en expansión.
+            Sin embargo, todavía tiene una participación reducida
+            en la infraestructura computacional más avanzada.
+        </p>
+
+        <div class="chart-container">
+            <h4>Distribución de capacidad instalada de centros de datos en Latinoamérica · 2025</h4>
+            <canvas id="latamChart"></canvas>
+            <p class="chart-note">
+                Porcentajes sobre 1,3 GW de capacidad regional,
+                según el análisis del Banco de España publicado en 2026.
+                Brasil 44%, México 24%, Chile 20%. El porcentaje
+                restante corresponde a otros mercados.
+            </p>
+        </div>
+
+        <div class="insight-band">
+            <div class="icon">◈</div>
+            <div>
+                <div class="mono accent">UNA OPORTUNIDAD ECONÓMICA</div>
+                <h3>La infraestructura digital también puede descentralizarse.</h3>
+                <p>
+                    La saturación de algunos mercados tradicionales,
+                    las restricciones eléctricas y la búsqueda
+                    de energía competitiva pueden abrir oportunidades
+                    para nuevos territorios latinoamericanos.
+                    No basta con disponer de recursos: se necesitan
+                    redes, energía confiable, capital y reglas claras.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CHILE -->
+<section class="chile-section" id="chile">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <div class="mono accent">05 / CHILE · POSICIÓN ESTRATÉGICA</div>
+                <h2>Chile ya forma parte del mapa de infraestructura digital latinoamericano.</h2>
+            </div>
+            <p>
+                Conectividad internacional, energías renovables,
+                estabilidad institucional y demanda tecnológica
+                han impulsado el desarrollo del sector.
+            </p>
+        </div>
+
+        <div class="chile-data">
+
+            <div class="chile-item">
+                <strong>255 MW</strong>
+                <h4>Capacidad instalada reportada</h4>
+                <p>
+                    Colliers informó esta capacidad para 36 centros
+                    de datos operativos en Chile durante 2026.
+                </p>
+            </div>
+
+            <div class="chile-item">
+                <strong>34</strong>
+                <h4>Desarrollos futuros identificados</h4>
+                <p>
+                    Nuevos proyectos y expansiones identificados
+                    por Colliers en septiembre de 2026.
+                </p>
+            </div>
+
+            <div class="chile-item">
+                <strong>US$2.500 M</strong>
+                <h4>Meta de inversión del plan nacional</h4>
+                <p>
+                    El Plan Nacional de Data Centers busca impulsar
+                    inversión, sostenibilidad, descentralización
+                    e investigación tecnológica.
+                </p>
+            </div>
+
+        </div>
+
+        <div style="margin-top:75px; max-width:760px;">
+            <div class="mono accent">EL DESAFÍO NACIONAL</div>
+            <h3 style="font-family:Manrope;font-size:34px;line-height:1.2;margin:15px 0;">
+                No se trata solamente de instalar servidores.
+                Se trata de construir un ecosistema tecnológico.
+            </h3>
+            <p style="color:#a5b9c2;font-size:14px;">
+                Chile necesita desarrollar capacidades técnicas,
+                infraestructura eléctrica, fibra óptica, formación
+                profesional y empresas proveedoras capaces de
+                participar en esta nueva cadena de valor.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- LOS RIOS -->
+<section class="region-section" id="los-rios">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <div class="section-number mono">06 / ESCALA REGIONAL</div>
+                <h2>¿Qué significa esta transformación para la Región de Los Ríos?</h2>
+            </div>
+            <p>
+                Una región no necesita albergar un gigante tecnológico
+                para participar en la economía digital.
+            </p>
+        </div>
+
+        <div class="region-intro">
+            <div class="region-highlight">
+                El próximo desarrollo económico también puede construirse desde el sur.
+            </div>
+
+            <div>
+                <p>
+                    Los Ríos tiene características que merecen
+                    analizarse desde una perspectiva de desarrollo
+                    tecnológico: recursos energéticos, ciudades
+                    intermedias, universidades, actividad científica,
+                    conectividad en expansión y territorio.
+                </p>
+                <br>
+                <p>
+                    La pregunta no es solamente si llegarán grandes
+                    centros de datos. La pregunta es cómo la región
+                    puede convertirse en proveedora de servicios,
+                    talento, tecnología e infraestructura para
+                    la economía digital.
+                </p>
+            </div>
+        </div>
+
+        <div class="region-map">
+            <div class="map-content">
+                <div class="mono accent">SUR DE CHILE · LOS RÍOS</div>
+                <h3>Conectar el territorio también es desarrollar economía.</h3>
+                <p>
+                    La infraestructura de telecomunicaciones es
+                    una condición fundamental para acercar empresas,
+                    instituciones, comunidades y servicios digitales.
+                </p>
+            </div>
+        </div>
+
+        <div class="region-indicators">
+            <div>
+                <strong>160.000+</strong>
+                <span>Personas que contempla beneficiar el proyecto FON regional</span>
+            </div>
+            <div>
+                <strong>$5.000 M</strong>
+                <span>Inversión estimada en conectividad regional</span>
+            </div>
+            <div>
+                <strong>FON</strong>
+                <span>Proyecto de Fibra Óptica Nacional con componente submarino</span>
+            </div>
+        </div>
+
+        <div style="margin-top:100px;">
+            <div class="mono accent">OPORTUNIDADES DE DESARROLLO</div>
+            <h3 style="font-family:Manrope;font-size:36px;letter-spacing:-.05em;margin:15px 0 35px;">
+                Seis caminos para participar en la nueva economía.
+            </h3>
+        </div>
+
+        <div class="opportunity-grid">
+
+            <article class="opportunity">
+                <div class="op-icon">⌁</div>
+                <h4>Conectividad e infraestructura</h4>
+                <p>
+                    Ampliar fibra óptica, mejorar enlaces,
+                    infraestructura de telecomunicaciones y
+                    conectividad para localidades rurales.
+                </p>
+            </article>
+
+            <article class="opportunity">
+                <div class="op-icon">ϟ</div>
+                <h4>Energía y sostenibilidad</h4>
+                <p>
+                    Evaluar generación renovable, almacenamiento,
+                    eficiencia energética y disponibilidad
+                    de suministro para infraestructura digital.
+                </p>
+            </article>
+
+            <article class="opportunity">
+                <div class="op-icon">▤</div>
+                <h4>Microcentros de datos</h4>
+                <p>
+                    Explorar infraestructura de pequeña y mediana
+                    escala para empresas, instituciones y
+                    servicios regionales.
+                </p>
+            </article>
+
+            <article class="opportunity">
+                <div class="op-icon">⌘</div>
+                <h4>Servicios tecnológicos</h4>
+                <p>
+                    Hosting, computación en la nube, respaldo,
+                    administración de servidores, ciberseguridad
+                    y soporte especializado.
+                </p>
+            </article>
+
+            <article class="opportunity">
+                <div class="op-icon">◎</div>
+                <h4>Educación e investigación</h4>
+                <p>
+                    Vincular universidades, formación técnica,
+                    inteligencia artificial, investigación
+                    y desarrollo de talento regional.
+                </p>
+            </article>
+
+            <article class="opportunity">
+                <div class="op-icon">↗</div>
+                <h4>Digitalización productiva</h4>
+                <p>
+                    Incorporar tecnología a la agricultura,
+                    turismo, comercio, industria, logística
+                    y servicios públicos.
+                </p>
+            </article>
+
+        </div>
+
+        <div class="insight-band" style="margin-top:75px;">
+            <div class="icon">⌖</div>
+            <div>
+                <div class="mono accent">UNA MIRADA DESDE LANCO</div>
+                <h3>El desarrollo digital no tiene por qué concentrarse exclusivamente en Santiago.</h3>
+                <p>
+                    Comunas como Lanco pueden participar mediante
+                    servicios tecnológicos, emprendimientos digitales,
+                    infraestructura distribuida, formación técnica
+                    y conectividad. Esto requiere estudios concretos
+                    de demanda, energía, redes y viabilidad económica.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- IMPACT -->
+<section class="dark-section">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <div class="section-number mono">07 / TRANSFORMACIÓN ECONÓMICA</div>
+                <h2>¿Cómo cambia realmente la economía?</h2>
+            </div>
+            <p>
+                Los centros de datos no son solamente edificios
+                tecnológicos. Son parte de una cadena de inversión,
+                servicios y actividad productiva.
+            </p>
+        </div>
+
+        <div class="impact-grid">
+
+            <div class="impact">
+                <div class="impact-icon">◈</div>
+                <div>
+                    <h3>Nuevas inversiones</h3>
+                    <p>
+                        Construcción, energía, telecomunicaciones,
+                        equipamiento, infraestructura y servicios
+                        especializados movilizan capital.
+                    </p>
+                </div>
+            </div>
+
+            <div class="impact">
+                <div class="impact-icon">♙</div>
+                <div>
+                    <h3>Transformación del empleo</h3>
+                    <p>
+                        Crecen las necesidades de técnicos eléctricos,
+                        especialistas en redes, refrigeración,
+                        software y ciberseguridad.
+                    </p>
+                </div>
+            </div>
+
+            <div class="impact">
+                <div class="impact-icon">⌘</div>
+                <div>
+                    <h3>Productividad empresarial</h3>
+                    <p>
+                        La nube y la inteligencia artificial
+                        permiten automatizar procesos, analizar
+                        información y reducir ciertas barreras
+                        de entrada para empresas.
+                    </p>
+                </div>
+            </div>
+
+            <div class="impact">
+                <div class="impact-icon">◎</div>
+                <div>
+                    <h3>Soberanía tecnológica</h3>
+                    <p>
+                        Controlar infraestructura y capacidades
+                        propias reduce dependencias estratégicas
+                        y fortalece la autonomía digital.
+                    </p>
+                </div>
+            </div>
+
+            <div class="impact">
+                <div class="impact-icon">ϟ</div>
+                <div>
+                    <h3>Nueva demanda energética</h3>
+                    <p>
+                        La computación requiere electricidad
+                        constante, redes robustas y planificación
+                        de largo plazo.
+                    </p>
+                </div>
+            </div>
+
+            <div class="impact">
+                <div class="impact-icon">↗</div>
+                <div>
+                    <h3>Nuevos mercados</h3>
+                    <p>
+                        Se abren oportunidades para empresas
+                        de software, hosting, mantenimiento,
+                        almacenamiento y servicios digitales.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- RISKS -->
+<section class="risk-section">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <div class="section-number mono">08 / DESAFÍOS</div>
+                <h2>El crecimiento también tiene costos y desafíos.</h2>
+            </div>
+            <p>
+                Atraer infraestructura no garantiza automáticamente
+                desarrollo local. Las decisiones deben considerar
+                sus efectos económicos, sociales y ambientales.
+            </p>
+        </div>
+
+        <div class="risk-grid">
+
+            <div class="risk">
+                <div class="orange mono">01 / ENERGÍA</div>
+                <h4>Disponibilidad eléctrica</h4>
+                <p>
+                    La demanda puede competir con otros usos
+                    y requerir nuevas inversiones en generación,
+                    transmisión y distribución.
+                </p>
+            </div>
+
+            <div class="risk">
+                <div class="orange mono">02 / AMBIENTE</div>
+                <h4>Agua y territorio</h4>
+                <p>
+                    Los sistemas de refrigeración, la ocupación
+                    de suelo y el impacto ambiental requieren
+                    planificación y transparencia.
+                </p>
+            </div>
+
+            <div class="risk">
+                <div class="orange mono">03 / ECONOMÍA</div>
+                <h4>Beneficios locales</h4>
+                <p>
+                    La inversión puede generar pocos empleos
+                    permanentes en comparación con su tamaño.
+                    Es importante desarrollar proveedores locales.
+                </p>
+            </div>
+
+            <div class="risk">
+                <div class="orange mono">04 / TERRITORIO</div>
+                <h4>Concentración tecnológica</h4>
+                <p>
+                    Sin políticas de descentralización,
+                    la infraestructura y sus beneficios
+                    pueden concentrarse en pocas ciudades.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- FUTURE -->
+<section id="futuro">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <div class="section-number mono">09 / MIRADA AL FUTURO</div>
+                <h2>La próxima década puede redefinir el mapa económico y tecnológico.</h2>
+            </div>
+            <p>
+                La transformación no ocurre de un día para otro.
+                Requiere inversión, planificación y formación.
+            </p>
+        </div>
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <strong>2026</strong>
+                <h4>Expansión de infraestructura</h4>
+                <p>
+                    Construcción de nuevos centros de datos,
+                    mayor adopción de nube y despliegue
+                    de infraestructura para IA.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <strong>2027–2028</strong>
+                <h4>Competencia por recursos</h4>
+                <p>
+                    Energía, conectividad, terrenos,
+                    equipamiento y talento se convierten
+                    en factores decisivos.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <strong>2029–2030</strong>
+                <h4>Consolidación tecnológica</h4>
+                <p>
+                    Mayor presencia de inteligencia artificial,
+                    automatización e infraestructura
+                    computacional avanzada.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <strong>2030+</strong>
+                <h4>Nueva geografía económica</h4>
+                <p>
+                    Los territorios capaces de combinar
+                    energía, conectividad y capital humano
+                    tendrán ventajas competitivas.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- CONCLUSION -->
+<section class="conclusion">
+    <div class="container">
+
+        <div class="mono accent">UNA NUEVA ETAPA DEL DESARROLLO</div>
+
+        <h2>La economía digital no vive en internet. Se construye en el territorio.</h2>
+
+        <p>
+            Los servidores necesitan electricidad. La información
+            necesita redes. La inteligencia artificial necesita
+            capacidad de procesamiento. Y todo este ecosistema
+            necesita personas, empresas, conocimientos y territorios
+            capaces de hacerlo funcionar.
+        </p>
+
+        <p style="margin-top:20px;">
+            Para Chile y la Región de Los Ríos, el desafío consiste
+            en transformar sus recursos, conectividad y capacidades
+            en oportunidades reales de desarrollo económico.
+        </p>
+
+    </div>
+</section>
+
+<!-- SOURCES -->
+<section class="sources">
+    <div class="container">
+
+        <div class="mono accent">TRANSPARENCIA Y DOCUMENTACIÓN</div>
+        <h2>Fuentes y referencias</h2>
+
+        <div class="source-list">
+
+            <a href="https://www.iea.org/reports/energy-and-ai/executive-summary" target="_blank">
+                Agencia Internacional de Energía · Energy and AI
+                <span>↗</span>
+            </a>
+
+            <a href="https://www.oecd.org/en/publications/latin-american-economic-outlook-2026_83a299be-en.html" target="_blank">
+                OCDE · Latin American Economic Outlook 2026
+                <span>↗</span>
+            </a>
+
+            <a href="https://www.bde.es/" target="_blank">
+                Banco de España · Informe de economía latinoamericana 2026
+                <span>↗</span>
+            </a>
+
+            <a href="https://www.colliers.com/es-cl" target="_blank">
+                Colliers Chile · Mercado de Data Centers 2026
+                <span>↗</span>
+            </a>
+
+            <a href="https://www.investchile.gob.cl/" target="_blank">
+                InvestChile · Infraestructura digital en Chile
+                <span>↗</span>
+            </a>
+
+            <a href="https://www.minciencia.gob.cl/" target="_blank">
+                Ministerio de Ciencia · Plan Nacional de Data Centers
+                <span>↗</span>
+            </a>
+
+            <a href="https://www.dprlosrios.dpr.gob.cl/" target="_blank">
+                Delegación Presidencial Los Ríos · Proyecto de fibra óptica
+                <span>↗</span>
+            </a>
+
+        </div>
+
+        <p class="chart-note" style="margin-top:35px;">
+            Nota metodológica: las cifras corresponden a publicaciones
+            de diferentes fechas, metodologías y alcances. La capacidad
+            chilena de 255 MW es la reportada por Colliers en septiembre
+            de 2026; no debe mezclarse con estimaciones anteriores.
+            Las proyecciones son escenarios y no resultados garantizados.
+            Las oportunidades regionales descritas son líneas de análisis,
+            no proyectos confirmados.
+        </p>
+
+    </div>
+</section>
+
+<footer>
+    <div class="container footer-inner">
+        <div>ECONOMÍA<span class="accent">.</span>DIGITAL · CHILE</div>
+        <div>Informe editorial · Diciembre 2026</div>
+        <div>Infraestructura · Tecnología · Territorio</div>
+    </div>
+</footer>
+
+<script>
+// TEMA DÍA / NOCHE
+const themeToggle = document.getElementById('themeToggle');
+
+themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('light');
+    updateCharts();
+});
+
+// CONFIGURACIÓN DE GRÁFICOS
+Chart.defaults.font.family = 'DM Sans';
+Chart.defaults.color = '#8da0ad';
+Chart.defaults.plugins.legend.labels.usePointStyle = true;
+
+const chartInstances = [];
+
+function makeChart(id, config) {
+    const chart = new Chart(document.getElementById(id), config);
+    chartInstances.push(chart);
+    return chart;
+}
+
+function updateCharts() {
+    const light = document.body.classList.contains('light');
+    Chart.defaults.color = light ? '#60717a' : '#8da0ad';
+
+    chartInstances.forEach(chart => {
+        chart.options.plugins.legend.labels.color = Chart.defaults.color;
+        if (chart.options.scales) {
+            Object.values(chart.options.scales).forEach(scale => {
+                scale.ticks.color = Chart.defaults.color;
+                scale.grid.color = light
+                    ? 'rgba(15,35,45,.09)'
+                    : 'rgba(255,255,255,.08)';
+            });
+        }
+        chart.update();
+    });
+}
+
+// CONSUMO GLOBAL
+makeChart('worldChart', {
+    type: 'doughnut',
+    data: {
+        labels: ['Estados Unidos', 'China', 'Europa', 'Otros'],
+        datasets: [{
+            data: [45, 25, 15, 15],
+            backgroundColor: [
+                '#58e0bd',
+                '#65a9ff',
+                '#ffb36c',
+                '#b59aff'
+            ],
+            borderWidth: 0,
+            hoverOffset: 8
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+            legend: {
+                position: 'bottom',
+                labels: { padding: 20 }
+            }
+        }
+    }
+});
+
+// PROYECCIÓN ELÉCTRICA
+makeChart('projectionChart', {
+    type: 'bar',
+    data: {
+        labels: ['2024', '2030'],
+        datasets: [{
+            label: 'Consumo eléctrico (TWh)',
+            data: [415, 945],
+            backgroundColor: ['#65a9ff', '#58e0bd'],
+            borderRadius: 5,
+            barThickness: 65
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { display: false }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                grid: { color: 'rgba(255,255,255,.08)' }
+            },
+            x: {
+                grid: { display: false }
+            }
+        }
+    }
+});
+
+// LATINOAMÉRICA
+makeChart('latamChart', {
+    type: 'bar',
+    data: {
+        labels: ['Brasil', 'México', 'Chile', 'Otros'],
+        datasets: [{
+            label: 'Participación regional (%)',
+            data: [44, 24, 20, 12],
+            backgroundColor: [
+                '#58e0bd',
+                '#65a9ff',
+                '#ffb36c',
+                '#b59aff'
+            ],
+            borderRadius: 4,
+            barThickness: 35
+        }]
+    },
+    options: {
+        indexAxis: 'y',
+        responsive: true,
+        plugins: {
+            legend: { display: false }
+        },
+        scales: {
+            x: {
+                beginAtZero: true,
+                max: 50,
+                grid: { color: 'rgba(255,255,255,.08)' }
+            },
+            y: {
+                grid: { display: false }
+            }
+        }
+    }
+});
+
+</script>
+
+</body>
+</html>
